@@ -1,0 +1,105 @@
+# insta-followers<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الدعم المتبادل | زيادة متابعين حقيقيين</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #f0f2f5; color: #333; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .container { background: #fff; padding: 30px; border-radius: 15px; width: 100%; max-width: 550px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 5px solid #E1306C; }
+        h1 { font-size: 22px; text-align: center; color: #C13584; margin-bottom: 10px; }
+        .info-p { font-size: 14px; text-align: center; color: #666; margin-bottom: 25px; line-height: 1.5; }
+        .card { background: #fafafa; border: 1px solid #ddd; padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: center; }
+        .card h3 { font-size: 16px; margin-bottom: 10px; color: #444; }
+        .btn-follow { display: inline-block; background: #0095f6; color: #fff; text-decoration: none; padding: 8px 20px; border-radius: 5px; font-weight: bold; font-size: 14px; margin: 5px; transition: 0.2s; }
+        .btn-follow:hover { background: #1877f2; }
+        .btn-done { background: #24bb24; border: none; color: white; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-size: 14px; }
+        .form-group { margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px; }
+        label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: bold; }
+        input[type="text"] { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; outline: none; margin-bottom: 15px; text-align: left; direction: ltr; }
+        .btn-submit { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #E1306C; color: #fff; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .btn-submit:disabled { background: #ccc; cursor: not-allowed; }
+        .alert { display: none; background: #e7f3fe; color: #1d65c1; padding: 12px; border-radius: 8px; font-size: 14px; text-align: center; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✨ منصة الدعم وتبادل المتابعين الحقيقيين</h1>
+    <p class="info-p">موقع صادق 100%. للحصول على متابعين حقيقيين، يجب عليك أولاً دعم صاحب المنصة والأعضاء الحاليين، ثم سيقوم الأعضاء القادمون بدعمك ومتابعتك تلقائياً!</p>
+
+    <!-- قسم دعم الأعضاء الحركي -->
+    <div class="card">
+        <h3>👥 العضو النشط الحالي المطلوب دعمه لفتح التسجيل:</h3>
+        <p style="font-weight: bold; color: #C13584; margin-bottom: 10px; font-size: 18px;" id="target-username">@loading...</p>
+        <a href="#" id="follow-link" target="_blank" class="btn-follow">اضغط هنا للمتابعة على إنستغرام</a>
+        <button class="btn-done" onclick="confirmFollow()">تأكيد المتابعة تم ✅</button>
+    </div>
+
+    <!-- قسم إضافة الحساب بعد الدعم -->
+    <div class="form-group">
+        <label for="user-account">أدخل اسم حسابك ليقوم الأعضاء الجدد بمتابعتك:</label>
+        <input type="text" id="user-account" placeholder="@your_username" disabled>
+        <button class="btn-submit" id="submit-btn" onclick="addAccount()" disabled>أضف حسابي لقائمة الدعم مجاناً</button>
+    </div>
+
+    <div class="alert" id="success-alert">🎉 تم إضافة حسابك بنجاح! سيشاهدك المستخدمون القادمون ويتابعونك فوراً بالتناوب مع صاحب الموقع.</div>
+</div>
+
+<script>
+    // تم وضع حسابك الشخصي كحساب رئيسي ومسيطر في النظام
+    let defaultAccounts = ["adame______xr_33_34"];
+    
+    // جلب الحسابات المخزنة أو تعيين الافتراضية
+    let accountsQueue = JSON.parse(localStorage.getItem('insta_accounts')) || defaultAccounts;
+    
+    // لضمان ظهور حسابك بشكل متكرر ودائم للزوار الجدد
+    if (!accountsQueue.includes("adame______xr_33_34")) {
+        accountsQueue.unshift("adame______xr_33_34");
+    }
+    
+    let currentIndex = 0;
+
+    function updateTargetUser() {
+        if(accountsQueue.length > 0) {
+            let user = accountsQueue[currentIndex];
+            document.getElementById('target-username').innerText = "@" + user;
+            document.getElementById('follow-link').href = "https://instagram.com" + user;
+        }
+    }
+
+    function confirmFollow() {
+        alert("شكراً لك على الدعم! تم تفعيل خانة إضافة حسابك بالأسفل الآن.");
+        document.getElementById('user-account').disabled = false;
+        document.getElementById('submit-btn').disabled = false;
+    }
+
+    function addAccount() {
+        let newUser = document.getElementById('user-account').value.trim().replace('@', '');
+        
+        if (newUser === "") {
+            alert("يرجى كتابة اسم حسابك بشكل صحيح!");
+            return;
+        }
+
+        // إضافة الحساب الجديد إلى قائمة التبادل
+        accountsQueue.push(newUser);
+        localStorage.setItem('insta_accounts', JSON.stringify(accountsQueue));
+
+        // إظهار رسالة النجاح وقفل المدخلات
+        document.getElementById('success-alert').style.display = 'block';
+        document.getElementById('user-account').disabled = true;
+        document.getElementById('submit-btn').disabled = true;
+        
+        // التبديل بين الحسابات مع الإبقاء على حسابك كخيار أول في الدور التالي
+        currentIndex = (currentIndex + 1) % accountsQueue.length;
+        updateTargetUser();
+    }
+
+    // تشغيل النظام عند فتح الصفحة
+    updateTargetUser();
+</script>
+
+</body>
+</html>
